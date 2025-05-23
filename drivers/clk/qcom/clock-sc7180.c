@@ -110,6 +110,9 @@ static ulong sc7180_set_rate(struct clk *clk, ulong rate)
 		clk_rcg_set_rate_mnd(priv->base, USB30_PRIM_MASTER_CLK_CMD_RCGR,
 				     freq->pre_div, freq->m, freq->n, freq->src, 8);
 		return freq->freq;
+	case GCC_SDCC1_APPS_CLK:
+		/* TODO: Actually set a rate here */
+		return rate;
 	default:
 		return 0;
 	}
