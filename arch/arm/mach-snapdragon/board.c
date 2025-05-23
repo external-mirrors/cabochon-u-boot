@@ -11,6 +11,7 @@
 #define pr_fmt(fmt) "QCOM: " fmt
 
 #include <asm/psci.h>
+#include <cb_sysinfo.h>
 #include <dm/ofnode.h>
 #include <env.h>
 #include <fdt_support.h>
@@ -98,8 +99,17 @@ int board_fdt_blob_setup(void **fdtp)
 		panic("Internal FDT is invalid and no external FDT was provided! (fdt=%#llx)\n",
 		      (phys_addr_t)external_fdt);
 
+#ifdef CONFIG_SYS_COREBOOT
+	/* The coreboot tables describe the memory, see dram.c */
+	if (gd->arch.coreboot_table) {
+		debug("Using coreboot tables for memory ranges\n");
+		qcom_memmap_source = QCOM_MEMMAP_SOURCE_COREBOOT;
+		ret = 0;
+	}
+#endif
+
 	/* Prefer memory information from internal DT if it's present */
-	if (internal_valid)
+	if (ret < 0 && internal_valid)
 		ret = qcom_parse_memory(internal_fdt, true);
 
 	if (ret < 0 && external_valid) {
@@ -374,6 +384,9 @@ static void qcom_show_boot_context(void)
 		break;
 	case QCOM_MEMMAP_SOURCE_SMEM:
 		memmap_source = "SMEM";
+		break;
+	case QCOM_MEMMAP_SOURCE_COREBOOT:
+		memmap_source = "COREBOOT";
 		break;
 	}
 

@@ -7,6 +7,7 @@
 #define pr_fmt(fmt) "QCOM-DRAM: " fmt
 
 #include <asm-generic/unaligned.h>
+#include <cb_sysinfo.h>
 #include <dm.h>
 #include <log.h>
 #include <sort.h>
@@ -22,6 +23,10 @@ static struct {
 
 int dram_init(void)
 {
+#ifdef CONFIG_SYS_COREBOOT
+	if (gd->arch.coreboot_table)
+		return coreboot_dram_init();
+#endif
 	/*
 	 * gd->ram_base / ram_size have been setup already
 	 * in qcom_parse_memory().
@@ -59,8 +64,21 @@ static void qcom_configure_dram(void)
 	}
 }
 
+phys_addr_t board_get_usable_ram_top(phys_size_t total_size)
+{
+#ifdef CONFIG_SYS_COREBOOT
+	if (gd->arch.coreboot_table)
+		return coreboot_board_get_usable_ram_top(total_size);
+#endif
+	return gd->ram_top;
+}
+
 int dram_init_banksize(void)
 {
+#ifdef CONFIG_SYS_COREBOOT
+	if (gd->arch.coreboot_table)
+		return coreboot_dram_init_banksize();
+#endif
 	qcom_configure_dram();
 
 	return 0;

@@ -27,6 +27,7 @@ enum qcom_memmap_source {
 	QCOM_MEMMAP_SOURCE_INTERNAL_FDT = 1,
 	QCOM_MEMMAP_SOURCE_EXTERNAL_FDT,
 	QCOM_MEMMAP_SOURCE_SMEM,
+	QCOM_MEMMAP_SOURCE_COREBOOT,
 };
 
 /* Set by qcom_parse_memory() */
