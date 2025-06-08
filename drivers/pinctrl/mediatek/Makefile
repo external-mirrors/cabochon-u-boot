@@ -10,6 +10,7 @@ obj-$(CONFIG_TARGET_MT7981) += pinctrl-mt7981.o
 obj-$(CONFIG_TARGET_MT7986) += pinctrl-mt7986.o
 obj-$(CONFIG_TARGET_MT7987) += pinctrl-mt7987.o
 obj-$(CONFIG_TARGET_MT7988) += pinctrl-mt7988.o
+obj-$(CONFIG_PINCTRL_MT8186) += pinctrl-mt8186.o
 obj-$(CONFIG_TARGET_MT8188) += pinctrl-mt8188.o
 obj-$(CONFIG_TARGET_MT8189) += pinctrl-mt8189.o
 obj-$(CONFIG_TARGET_MT8195) += pinctrl-mt8195.o

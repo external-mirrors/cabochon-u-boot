@@ -3,11 +3,15 @@ if ARCH_MEDIATEK || ARCH_COREBOOT
 config PINCTRL_MTK
 	bool "MediaTek pinctrl driver"
 	depends on PINCTRL_GENERIC
-	default y if !TARGET_MT8183
+	default y if ARCH_MEDIATEK && !TARGET_MT8183
 	select PINCONF
 	select REGMAP
 	select SYSCON
 	help
 	  Enable MediaTek pinctrl support.
+
+config PINCTRL_MT8186
+	bool "MT8186 SoC pinctrl driver"
+	select PINCTRL_MTK
 
 endif
