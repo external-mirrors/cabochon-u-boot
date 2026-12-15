@@ -162,9 +162,10 @@ static const struct mtk_parent msdc50_0_h_parents[] = {
 	TOP_PARENT(CLK_TOP_MAINPLL_D3_D2)
 };
 
+/* Upstream devicetree uses msdcpll from apmixedsys as parent */
 static const struct mtk_parent msdc50_0_parents[] = {
 	TOP_PARENT(CLK_TOP_CLK26M),
-	TOP_PARENT(CLK_TOP_MSDCPLL),
+	APMIXED_PARENT(CLK_APMIXED_MSDCPLL),
 	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
 	TOP_PARENT(CLK_TOP_MSDCPLL_D2),
 	TOP_PARENT(CLK_TOP_MAINPLL_D7),
@@ -811,6 +812,7 @@ static const struct mtk_clk_tree mt8186_apmixed_clk_tree = {
 	.num_ext_clks = ARRAY_SIZE(ext_clock_rates),
 	.plls = apmixed_plls,
 	.num_plls = ARRAY_SIZE(apmixed_plls),
+	.flags = CLK_PARENT_APMIXED,
 	.type = MTK_CLK_TREE_APMIXED,
 };
 
@@ -825,6 +827,7 @@ static const struct mtk_clk_tree mt8186_topckgen_clk_tree = {
 	.num_fclks = ARRAY_SIZE(top_fixed_clks),
 	.num_fdivs = ARRAY_SIZE(top_fixed_divs),
 	.num_muxes = ARRAY_SIZE(top_muxes),
+	.flags = CLK_PARENT_TOPCKGEN,
 	.type = MTK_CLK_TREE_TOPCKGEN,
 };
 
