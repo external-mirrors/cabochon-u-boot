@@ -15,14 +15,22 @@
 
 #include "clk-mtk.h"
 
+enum {
+	CLK_PAD_CLK26M,
+};
+
+static const ulong ext_clock_rates[] = {
+	[CLK_PAD_CLK26M] = 26 * MHZ,
+};
+
 /* topckgen */
 const struct mtk_fixed_clk top_fixed_clks[] = {
-	FIXED_CLK(CLK_TOP_ULPOSC1, 0, 260000000),
-	FIXED_CLK(CLK_TOP_466M_FMEM, 0, 533000000),
-	FIXED_CLK(CLK_TOP_MPLL, 0, 208000000),
-	FIXED_CLK(CLK_TOP_CLK26M, CLK_XTAL, 26000000),
-	FIXED_CLK(CLK_TOP_CLK32K, CLK_XTAL, 32000),
-	FIXED_CLK(CLK_TOP_CLK13M, CLK_XTAL, 13000000),
+	FIXED_CLK(CLK_TOP_ULPOSC1, CLK_PAD_CLK26M, CLK_PARENT_EXT, 260000000),
+	FIXED_CLK(CLK_TOP_466M_FMEM, CLK_PAD_CLK26M, CLK_PARENT_EXT, 533000000),
+	FIXED_CLK(CLK_TOP_MPLL, CLK_PAD_CLK26M, CLK_PARENT_EXT, 208000000),
+	FIXED_CLK(CLK_TOP_CLK26M, CLK_PAD_CLK26M, CLK_PARENT_EXT, 26000000),
+	FIXED_CLK(CLK_TOP_CLK32K, CLK_PAD_CLK26M, CLK_PARENT_EXT, 32000),
+	FIXED_CLK(CLK_TOP_CLK13M, CLK_PAD_CLK26M, CLK_PARENT_EXT, 13000000),
 };
 
 const struct mtk_fixed_factor top_fixed_divs[] = {
@@ -98,395 +106,395 @@ const struct mtk_fixed_factor top_fixed_divs[] = {
 //	FACTOR(CLK_TOP_F_BIST2FPC, 
 };
 
-static const int axi_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D7,
-	CLK_TOP_MAINPLL_D2_D4,
-	CLK_TOP_UNIVPLL_D7
+static const struct mtk_parent axi_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D7)
 };
 
-static const int scp_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D2_D4,
-	CLK_TOP_MAINPLL_D5,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_UNIVPLL_D3
+static const struct mtk_parent scp_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D4),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3)
 };
 
-static const int mfg_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_MAINPLL_D5
+static const struct mtk_parent mfg_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5)
 };
 
-static const int camtg_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_192M_D8,
-	CLK_TOP_UNIVPLL_D3_D8,
-	CLK_TOP_UNIVPLL_192M_D4,
-	CLK_TOP_UNIVPLL_D3_D32,
-	CLK_TOP_UNIVPLL_192M_D16,
-	CLK_TOP_UNIVPLL_192M_D32
+static const struct mtk_parent camtg_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_192M_D8),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D8),
+	TOP_PARENT(CLK_TOP_UNIVPLL_192M_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D32),
+	TOP_PARENT(CLK_TOP_UNIVPLL_192M_D16),
+	TOP_PARENT(CLK_TOP_UNIVPLL_192M_D32)
 };
 
-static const int uart_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D3_D8
+static const struct mtk_parent uart_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D8)
 };
 
-static const int spi_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D5_D4,
-	CLK_TOP_MAINPLL_D3_D4,
-	CLK_TOP_MAINPLL_D5_D2,
-	CLK_TOP_MAINPLL_D2_D4,
-	CLK_TOP_MAINPLL_D7,
-	CLK_TOP_MAINPLL_D3_D2,
-	CLK_TOP_MAINPLL_D5
+static const struct mtk_parent spi_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5_D4),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3_D4),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D4),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5)
 };
 
-static const int msdc50_0_h_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_MAINPLL_D7,
-	CLK_TOP_MAINPLL_D3_D2
+static const struct mtk_parent msdc50_0_h_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3_D2)
 };
 
-static const int msdc50_0_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MSDCPLL,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_MSDCPLL_D2,
-	CLK_TOP_MAINPLL_D7,
-	CLK_TOP_MAINPLL_D3_D2,
-	CLK_TOP_UNIVPLL_D2_D2
+static const struct mtk_parent msdc50_0_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MSDCPLL),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_MSDCPLL_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2)
 };
 
-static const int msdc30_1_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MSDCPLL_D2,
-	CLK_TOP_UNIVPLL_D3_D2,
-	CLK_TOP_MAINPLL_D3_D2,
-	CLK_TOP_MAINPLL_D7
+static const struct mtk_parent msdc30_1_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MSDCPLL_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7)
 };
 
-static const int audio_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D5_D4,
-	CLK_TOP_MAINPLL_D7_D4,
-	CLK_TOP_MAINPLL_D2_D16
+static const struct mtk_parent audio_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5_D4),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7_D4),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D16)
 };
 
-static const int aud_intbus_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D2_D4,
-	CLK_TOP_MAINPLL_D7_D2
+static const struct mtk_parent aud_intbus_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D4),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7_D2)
 };
 
-static const int aud_1_parents[] = {
-	CLK_TOP_CLK26M,
+static const struct mtk_parent aud_1_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
 };
 
-static const int aud_2_parents[] = {
-	CLK_TOP_CLK26M,
+static const struct mtk_parent aud_2_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
 };
 
-static const int aud_engen1_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_APLL1_D2,
-	CLK_TOP_APLL1_D4,
-	CLK_TOP_APLL1_D8
+static const struct mtk_parent aud_engen1_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_APLL1_D2),
+	TOP_PARENT(CLK_TOP_APLL1_D4),
+	TOP_PARENT(CLK_TOP_APLL1_D8)
 };
 
-static const int aud_engen2_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_APLL2_D2,
-	CLK_TOP_APLL2_D4,
-	CLK_TOP_APLL2_D8
+static const struct mtk_parent aud_engen2_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_APLL2_D2),
+	TOP_PARENT(CLK_TOP_APLL2_D4),
+	TOP_PARENT(CLK_TOP_APLL2_D8)
 };
 
-static const int disp_pwm_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D5_D2,
-	CLK_TOP_UNIVPLL_D3_D4,
-	CLK_TOP_ULPOSC1_D2,
-	CLK_TOP_ULPOSC1_D8
+static const struct mtk_parent disp_pwm_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D4),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D2),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D8)
 };
 
-static const int sspm_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_MAINPLL_D3_D2,
-	CLK_TOP_MAINPLL_D5,
-	CLK_TOP_MAINPLL_D3
+static const struct mtk_parent sspm_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3)
 };
 
-static const int dxcc_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_MAINPLL_D2_D4
+static const struct mtk_parent dxcc_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D4)
 };
 
-static const int usb_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D5_D4,
-	CLK_TOP_UNIVPLL_D5_D2
+static const struct mtk_parent usb_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5_D2)
 };
 
-static const int srck_parents[] = {
-	CLK_TOP_CLK32K,
-	CLK_TOP_CLK26M,
-	CLK_TOP_ULPOSC1_D10
+static const struct mtk_parent srck_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK32K),
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D10)
 };
 
-static const int spm_parents[] = {
-	CLK_TOP_CLK32K,
-	CLK_TOP_ULPOSC1_D10,
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D7_D2
+static const struct mtk_parent spm_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK32K),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D10),
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7_D2)
 };
 
-static const int i2c_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D5_D4,
-	CLK_TOP_UNIVPLL_D3_D4,
-	CLK_TOP_UNIVPLL_D5_D2
+static const struct mtk_parent i2c_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5_D2)
 };
 
-static const int pwm_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D3_D8,
-	CLK_TOP_UNIVPLL_D3_D4,
-	CLK_TOP_UNIVPLL_D2_D4
+static const struct mtk_parent pwm_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D8),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D4)
 };
 
-static const int seninf_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D2_D4,
-	CLK_TOP_UNIVPLL_D2_D2,
-	CLK_TOP_UNIVPLL_D3_D2
+static const struct mtk_parent seninf_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D2)
 };
 
-static const int aes_msdcfde_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_UNIVPLL_D2_D2,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_MAINPLL_D2_D4
+static const struct mtk_parent aes_msdcfde_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D4)
 };
 
-static const int pwrap_ulposc_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D5_D4,
-	CLK_TOP_ULPOSC1_D4,
-	CLK_TOP_ULPOSC1_D8,
-	CLK_TOP_ULPOSC1_D10,
-	CLK_TOP_ULPOSC1_D16,
-	CLK_TOP_ULPOSC1_D32
+static const struct mtk_parent pwrap_ulposc_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5_D4),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D4),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D8),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D10),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D16),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D32)
 };
 
-static const int camtm_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D2_D4,
-	CLK_TOP_UNIVPLL_D3_D2
+static const struct mtk_parent camtm_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D2)
 };
 
-static const int venc_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_MAINPLL_D2,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_UNIVPLL_D2_D2,
-	CLK_TOP_MAINPLL_D3,
+static const struct mtk_parent venc_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
 };
 
-static const int isp_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D2,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_UNIVPLL_D5,
-	CLK_TOP_UNIVPLL_D2_D2,
-	CLK_TOP_MMPLL_D2
+static const struct mtk_parent isp_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MMPLL_D2)
 };
 
-static const int dpmaif_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D2_D2,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_UNIVPLL_D3_D2
+static const struct mtk_parent dpmaif_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D2)
 };
 
-static const int vdec_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_UNIVPLL_D5,
-	CLK_TOP_MAINPLL_D2,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_UNIVPLL_D2_D2
+static const struct mtk_parent vdec_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2)
 };
 
-static const int disp_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D3_D2,
-	CLK_TOP_MAINPLL_D5,
-	CLK_TOP_UNIVPLL_D5,
-	CLK_TOP_UNIVPLL_D2_D2,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_MAINPLL_D2,
+static const struct mtk_parent disp_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2),
 };
 
-static const int mdp_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D5,
-	CLK_TOP_UNIVPLL_D5,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_UNIVPLL_D2_D2,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_MAINPLL_D2,
+static const struct mtk_parent mdp_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2),
 };
 
-static const int audio_h_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D7,
+static const struct mtk_parent audio_h_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D7),
 };
 
-static const int ufs_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_MAINPLL_D7,
-	CLK_TOP_UNIVPLL_D2_D4,
-	CLK_TOP_MAINPLL_D2_D4
+static const struct mtk_parent ufs_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D4),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D4)
 };
 
-static const int aes_fde_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_UNIVPLL_D5
+static const struct mtk_parent aes_fde_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5)
 };
 
-static const int audiodsp_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_ULPOSC1_D10,
-	CLK_TOP_ADSPPLL_D2,
-	CLK_TOP_ADSPPLL_D4,
-	CLK_TOP_ADSPPLL_D8
+static const struct mtk_parent audiodsp_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D10),
+	TOP_PARENT(CLK_TOP_ADSPPLL_D2),
+	TOP_PARENT(CLK_TOP_ADSPPLL_D4),
+	TOP_PARENT(CLK_TOP_ADSPPLL_D8)
 };
 
-static const int dvfsrc_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_ULPOSC1_D10,
+static const struct mtk_parent dvfsrc_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D10),
 };
 
-static const int dsi_occ_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D3_D2,
-	CLK_TOP_MPLL,
-	CLK_TOP_MAINPLL_D5
+static const struct mtk_parent dsi_occ_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D2),
+	TOP_PARENT(CLK_TOP_MPLL),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5)
 };
 
-static const int spmi_mst_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D5_D4,
-	CLK_TOP_ULPOSC1_D4,
-	CLK_TOP_ULPOSC1_D8,
-	CLK_TOP_ULPOSC1_D10,
-	CLK_TOP_ULPOSC1_D16,
-	CLK_TOP_ULPOSC1_D32
+static const struct mtk_parent spmi_mst_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5_D4),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D4),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D8),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D10),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D16),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D32)
 };
 
-static const int spinor_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_CLK13M,
-	CLK_TOP_MAINPLL_D7_D4,
-	CLK_TOP_UNIVPLL_D3_D8,
-	CLK_TOP_UNIVPLL_D5_D4,
-	CLK_TOP_MAINPLL_D7_D2
+static const struct mtk_parent spinor_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_CLK13M),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D8),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5_D4),
+	TOP_PARENT(CLK_TOP_MAINPLL_D7_D2)
 };
 
-static const int nna_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D3_D8,
-	CLK_TOP_MAINPLL_D2_D4,
-	CLK_TOP_UNIVPLL_D3_D2,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_UNIVPLL_D2_D2,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_MAINPLL_D2,
-	CLK_TOP_UNIVPLL_D2,
-	CLK_TOP_NNAPLL_D2,
-	CLK_TOP_NNAPLL_D4,
-	CLK_TOP_NNAPLL_D8,
+static const struct mtk_parent nna_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D8),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2),
+	TOP_PARENT(CLK_TOP_NNAPLL_D2),
+	TOP_PARENT(CLK_TOP_NNAPLL_D4),
+	TOP_PARENT(CLK_TOP_NNAPLL_D8),
 };
 
-static const int nna2_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D3_D8,
-	CLK_TOP_MAINPLL_D2_D4,
-	CLK_TOP_UNIVPLL_D3_D2,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_UNIVPLL_D2_D2,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_MAINPLL_D2,
-	CLK_TOP_UNIVPLL_D2,
-	CLK_TOP_NNA2PLL_D2,
-	CLK_TOP_NNA2PLL_D4,
-	CLK_TOP_NNA2PLL_D8,
+static const struct mtk_parent nna2_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D8),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2),
+	TOP_PARENT(CLK_TOP_NNA2PLL_D2),
+	TOP_PARENT(CLK_TOP_NNA2PLL_D4),
+	TOP_PARENT(CLK_TOP_NNA2PLL_D8),
 };
 
-static const int ssusb_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D5_D4,
-	CLK_TOP_UNIVPLL_D5_D2
+static const struct mtk_parent ssusb_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5_D4),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5_D2)
 };
 
-static const int wpe_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D3_D2,
-	CLK_TOP_MAINPLL_D5,
-	CLK_TOP_UNIVPLL_D5,
-	CLK_TOP_UNIVPLL_D2_D2,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_UNIVPLL_D3,
-	CLK_TOP_MAINPLL_D2,
+static const struct mtk_parent wpe_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2),
 };
 
-static const int dpi_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_TVDPLL_D2,
-	CLK_TOP_TVDPLL_D4,
-	CLK_TOP_TVDPLL_D8,
-	CLK_TOP_TVDPLL_D16,
-	CLK_TOP_TVDPLL_D32
+static const struct mtk_parent dpi_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_TVDPLL_D2),
+	TOP_PARENT(CLK_TOP_TVDPLL_D4),
+	TOP_PARENT(CLK_TOP_TVDPLL_D8),
+	TOP_PARENT(CLK_TOP_TVDPLL_D16),
+	TOP_PARENT(CLK_TOP_TVDPLL_D32)
 };
 
-static const int u3_occ_250m_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_UNIVPLL_D5
+static const struct mtk_parent u3_occ_250m_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D5)
 };
 
-static const int u3_occ_500m_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_NNA2PLL_D2
+static const struct mtk_parent u3_occ_500m_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_NNA2PLL_D2)
 };
 
-static const int adsp_bus_parents[] = {
-	CLK_TOP_CLK26M,
-	CLK_TOP_ULPOSC1_D2,
-	CLK_TOP_MAINPLL_D5,
-	CLK_TOP_MAINPLL_D2_D2,
-	CLK_TOP_MAINPLL_D3,
-	CLK_TOP_MAINPLL_D2,
-	CLK_TOP_UNIVPLL_D3
+static const struct mtk_parent adsp_bus_parents[] = {
+	TOP_PARENT(CLK_TOP_CLK26M),
+	TOP_PARENT(CLK_TOP_ULPOSC1_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D5),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2_D2),
+	TOP_PARENT(CLK_TOP_MAINPLL_D3),
+	TOP_PARENT(CLK_TOP_MAINPLL_D2),
+	TOP_PARENT(CLK_TOP_UNIVPLL_D3)
 };
 
 static const struct mtk_composite top_muxes[] = {
@@ -615,9 +623,9 @@ static const struct mtk_composite top_muxes[] = {
 
 const struct mtk_pll_data apmixed_plls[] = {
 	PLL(CLK_APMIXED_MAINPLL, 0x0244, 0x0250, 0xff000000,
-		HAVE_RST_BAR, BIT(23), 22, 0x0248, 24, 0, 0, 0, 0x0248, 0, 0, 0, 0),
+		CLK_PLL_HAVE_RST_BAR, BIT(23), 22, 0x0248, 24, 0, 0, 0, 0x0248, 0, 0, 0, 0),
 	PLL(CLK_APMIXED_UNIV2PLL, 0x0324, 0x0330, 0xff000000,
-		HAVE_RST_BAR, BIT(23), 22, 0x0328, 24, 0, 0, 0, 0x0328, 0, 0, 0, 0),
+		CLK_PLL_HAVE_RST_BAR, BIT(23), 22, 0x0328, 24, 0, 0, 0, 0x0328, 0, 0, 0, 0),
 	PLL(CLK_APMIXED_MSDCPLL, 0x038C, 0x0398, 0,
 		0, 0, 22, 0x0390, 24, 0, 0, 0, 0x0390, 0, 0, 0, 0),
 	PLL(CLK_APMIXED_MMPLL, 0x0254, 0x0260, 0,
@@ -664,19 +672,19 @@ static const struct mtk_gate_regs infra_ao3_cg_regs = {
 };
                                                               
 #define GATE_INFRA_AO0(_id, _parent, _shift)		           \
-	GATE_MTK_FLAGS(_id, _parent, &infra_ao0_cg_regs, _shift,\
+	GATE_FLAGS(_id, _parent, &infra_ao0_cg_regs, _shift,\
 		CLK_PARENT_TOPCKGEN | CLK_GATE_SETCLR)
 
 #define GATE_INFRA_AO1(_id, _parent, _shift)			\
-	GATE_MTK_FLAGS(_id, _parent, &infra_ao1_cg_regs, _shift,\
+	GATE_FLAGS(_id, _parent, &infra_ao1_cg_regs, _shift,\
 		CLK_PARENT_TOPCKGEN | CLK_GATE_SETCLR)
 
 #define GATE_INFRA_AO2(_id, _parent, _shift)			\
-	GATE_MTK_FLAGS(_id, _parent, &infra_ao2_cg_regs, _shift,\
+	GATE_FLAGS(_id, _parent, &infra_ao2_cg_regs, _shift,\
 		CLK_PARENT_TOPCKGEN | CLK_GATE_SETCLR)
 
 #define GATE_INFRA_AO3(_id, _parent, _shift)			\
-	GATE_MTK_FLAGS(_id, _parent, &infra_ao3_cg_regs, _shift,\
+	GATE_FLAGS(_id, _parent, &infra_ao3_cg_regs, _shift,\
 		CLK_PARENT_TOPCKGEN | CLK_GATE_SETCLR)
 
 static const struct mtk_gate infra_ao_clks[] = {
@@ -790,74 +798,53 @@ static const struct mtk_gate infra_ao_clks[] = {
 	GATE_INFRA_AO3(CLK_INFRA_AO_FLASHIF_66M, CLK_TOP_AXI, 29),
 };
 
-static const struct mtk_clk_tree mt8186_clk_tree = {
-	.xtal_rate = 26 * MHZ,
-	.xtal2_rate = 26 * MHZ,
+static const struct mtk_clk_tree mt8186_apmixed_clk_tree = {
+	.pll_parent = EXT_PARENT(CLK_PAD_CLK26M),
+	.ext_clk_rates = ext_clock_rates,
+	.num_ext_clks = ARRAY_SIZE(ext_clock_rates),
+	.plls = apmixed_plls,
+	.num_plls = ARRAY_SIZE(apmixed_plls),
+	.type = MTK_CLK_TREE_APMIXED,
+};
+
+static const struct mtk_clk_tree mt8186_topckgen_clk_tree = {
+	.ext_clk_rates = ext_clock_rates,
+	.num_ext_clks = ARRAY_SIZE(ext_clock_rates),
 	.fdivs_offs = CLK_TOP_MAINPLL_D2,
 	.muxes_offs = CLK_TOP_AXI,
-	.plls = apmixed_plls,
 	.fclks = top_fixed_clks,
 	.fdivs = top_fixed_divs,
 	.muxes = top_muxes,
+	.num_fclks = ARRAY_SIZE(top_fixed_clks),
+	.num_fdivs = ARRAY_SIZE(top_fixed_divs),
+	.num_muxes = ARRAY_SIZE(top_muxes),
+	.type = MTK_CLK_TREE_TOPCKGEN,
 };
 
-/* binding code */
-static int mt8186_topckgen_probe(struct udevice *dev)
-{
-	return mtk_common_clk_init(dev, &mt8186_clk_tree);
-}
+MTK_GATE_CLK_TREE(ext_clock_rates, mt8186_infracfg_clk_tree, infra_ao_clks);
 
-static int mt8186_apmixedsys_probe(struct udevice *dev)
-{
-	return mtk_common_clk_init(dev, &mt8186_clk_tree);
-}
-
-static int mt8186_infracfg_ao_probe(struct udevice *dev)
-{
-	return mtk_common_clk_gate_init(dev, &mt8186_clk_tree, infra_ao_clks);
-}
-
-static const struct udevice_id mt8186_topckgen_compat[] = {
-	{ .compatible = "mediatek,mt8186-topckgen", },
+static const struct udevice_id mt8186_clk_compat[] = {
+	{
+		.compatible = "mediatek,mt8186-apmixedsys",
+		.data = (ulong)&mt8186_apmixed_clk_tree,
+	},
+	{
+		.compatible = "mediatek,mt8186-topckgen",
+		.data = (ulong)&mt8186_topckgen_clk_tree,
+	},
+	{
+		.compatible = "mediatek,mt8186-infracfg_ao",
+		.data = (ulong)&mt8186_infracfg_clk_tree,
+	},
 	{ }
 };
 
-static const struct udevice_id mt8186_apmixedsys_compat[] = {
-	{ .compatible = "mediatek,mt8186-apmixedsys", },
-	{ }
-};
-
-static const struct udevice_id mt8186_infracfg_ao_compat[] = {
-	{ .compatible = "mediatek,mt8186-infracfg_ao", },
-	{ }
-};
-
-U_BOOT_DRIVER(mtk_clk_topckgen) = {
-	.name = "mt8186-topckgen",
+U_BOOT_DRIVER(mt8186_clk) = {
+	.name = "mt8186-clk",
 	.id = UCLASS_CLK,
-	.of_match = mt8186_topckgen_compat,
-	.probe = mt8186_topckgen_probe,
+	.of_match = mt8186_clk_compat,
+	.probe = mtk_clk_probe,
 	.priv_auto = sizeof(struct mtk_clk_priv),
-	.ops = &mtk_clk_topckgen_ops,
-	.flags = DM_FLAG_PRE_RELOC,
-};
-
-U_BOOT_DRIVER(mtk_clk_apmixedsys) = {
-	.name = "mt8186-apmixedsys",
-	.id = UCLASS_CLK,
-	.of_match = mt8186_apmixedsys_compat,
-	.probe = mt8186_apmixedsys_probe,
-	.priv_auto = sizeof(struct mtk_clk_priv),
-	.ops = &mtk_clk_apmixedsys_ops,
-	.flags = DM_FLAG_PRE_RELOC,
-};
-
-U_BOOT_DRIVER(mtk_clk_infracfg_ao) = {
-	.name = "mt8186-infracfg_ao",
-	.id = UCLASS_CLK,
-	.of_match = mt8186_infracfg_ao_compat,
-	.probe = mt8186_infracfg_ao_probe,
-	.priv_auto = sizeof(struct mtk_clk_priv),
-	.ops = &mtk_clk_gate_ops,
+	.ops = &mtk_clk_ops,
 	.flags = DM_FLAG_PRE_RELOC,
 };
