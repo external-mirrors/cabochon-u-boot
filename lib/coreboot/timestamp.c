@@ -44,6 +44,10 @@ static int timestamp_add_to_bootstage(void)
 	const struct timestamp_table *ts_table = info->tstamp_table;
 	uint i;
 
+	/* Not enabled on ARM payloads yet */
+	if (IS_ENABLED(CONFIG_ARCH_COREBOOT))
+		return 0;
+
 	if (!ts_table)
 		return -ENOENT;
 
@@ -77,4 +81,4 @@ static int timestamp_add_to_bootstage(void)
 
 	return 0;
 }
-//EVENT_SPY_SIMPLE(EVT_LAST_STAGE_INIT, timestamp_add_to_bootstage);
+EVENT_SPY_SIMPLE(EVT_LAST_STAGE_INIT, timestamp_add_to_bootstage);
