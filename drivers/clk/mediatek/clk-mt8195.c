@@ -95,12 +95,26 @@ static const struct mtk_pll_data apmixed_plls[] = {
 	    0x0158, 0, 0x0158),
 };
 
+static const struct mtk_gate_regs apmixed_cg_regs = {
+	.set_ofs = 0x8,
+	.clr_ofs = 0x8,
+	.sta_ofs = 0x8,
+};
+
+static const struct mtk_gate apmixed_cg_clks[] = {
+	GATE_FLAGS(CLK_APMIXED_PLL_SSUSB26M, CLK_PAD_CLK26M, &apmixed_cg_regs,
+		   1, CLK_GATE_NO_SETCLR_INV | CLK_PARENT_EXT),
+};
+
 static const struct mtk_clk_tree mt8195_apmixedsys_clk_tree = {
 	.pll_parent = EXT_PARENT(CLK_PAD_CLK26M),
 	.ext_clk_rates = ext_clock_rates,
 	.num_ext_clks = ARRAY_SIZE(ext_clock_rates),
 	.plls = apmixed_plls,
 	.num_plls = ARRAY_SIZE(apmixed_plls),
+	.gates_offs = CLK_APMIXED_PLL_SSUSB26M,
+	.gates = apmixed_cg_clks,
+	.num_gates = ARRAY_SIZE(apmixed_cg_clks),
 	.type = MTK_CLK_TREE_APMIXED,
 };
 
