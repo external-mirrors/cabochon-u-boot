@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-2.0+
+
+#include <dt-bindings/gpio/gpio.h>
+
+&cros_ec {
+	ec-interrupt = <&pio 4 GPIO_ACTIVE_LOW>;
+};
+
+&mmc0 {
+	pinctrl-0 = <&mmc0_pins_uhs>;
+};
+
+&usb_vbus {
+	gpio = <&pio 81 GPIO_ACTIVE_HIGH>;
+};

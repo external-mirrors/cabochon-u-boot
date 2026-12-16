@@ -13,6 +13,7 @@
 
 #define ID_UNDEFINED	(~0U)
 #define CORSOLA(name)	"mediatek/mt8186-corsola-" name ".dtb"
+#define CHERRY(name)	"mediatek/mt8195-cherry-" name ".dtb"
 
 /* Only compatibles which match a single devicetree */
 static const struct {
@@ -64,6 +65,11 @@ static const struct {
 	{ "google,tentacruel-sku262150", CORSOLA("tentacruel-sku262148") },
 	{ "google,tentacruel-sku262151", CORSOLA("tentacruel-sku262148") },
 	{ "google,voltorb", CORSOLA("voltorb") },
+	{ "google,dojo", CHERRY("dojo-r1") },
+	{ "google,tomato-rev1", CHERRY("tomato-r1") },
+	{ "google,tomato-rev2", CHERRY("tomato-r2") },
+	{ "google,tomato-rev3", CHERRY("tomato-r3") },
+	{ "google,tomato-rev4", CHERRY("tomato-r3") },
 };
 
 static bool try_fdtfile(const char *compatible)
