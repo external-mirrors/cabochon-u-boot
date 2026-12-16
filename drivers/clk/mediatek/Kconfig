@@ -1,158 +1,153 @@
-if ARCH_MEDIATEK || ARCH_COREBOOT
+if CLK && (ARCH_MEDIATEK || ARCH_COREBOOT)
 
 config CLK_MTK
 	bool
-	depends on CLK && DM_RESET && POWER_DOMAIN
-	def_bool n
 
 menu "MediaTek clock drivers"
 
 config CLK_MTK_MT7622
 	bool "MediaTek MT7622 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT7622
+	default y if TARGET_MT7622
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT7622 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT7622 SoC.
 
 config CLK_MTK_MT7623
 	bool "MediaTek MT7623 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT7623
+	default y if TARGET_MT7623
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT7623 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT7623 SoC.
 
 config CLK_MTK_MT7629
 	bool "MediaTek MT7629 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT7629
+	default y if TARGET_MT7629
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT7629 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT7629 SoC.
 
 config CLK_MTK_MT7986
 	bool "MediaTek MT7986 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT7986
+	default y if TARGET_MT7986
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT7986 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT7986 SoC.
 
 config CLK_MTK_MT7981
 	bool "MediaTek MT7981 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT7981
+	default y if TARGET_MT7981
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT7981 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT7981 SoC.
 
 config CLK_MTK_MT7988
 	bool "MediaTek MT7988 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT7988
+	default y if TARGET_MT7988
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT7988 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT7988 SoC.
 
 config CLK_MTK_MT7987
 	bool "MediaTek MT7987 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT7987
+	default y if TARGET_MT7987
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT7987 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT7987 SoC.
 
 config CLK_MTK_MT8183
 	bool "MediaTek MT8183 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT8183 || ARCH_COREBOOT
+	default y if TARGET_MT8183 || ARCH_COREBOOT
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT8183 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8183 SoC.
 
 config CLK_MTK_MT8186
 	bool "MediaTek MT8186 Clock Controller"
 	select CLK_MTK
 	default y if ARCH_COREBOOT
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT8186 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8186 SoC.
 
 config CLK_MTK_MT8188
-	bool "MediaTek MT8188 GCC"
+	bool "MediaTek MT8188 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT8188
+	default y if TARGET_MT8188
 	help
-	Say Y here to enable support for the Global Clock Controller
-	on the MediaTek MT8188 SoC. This driver supports the clocks
-	and resets exposed by the GCC hardware block.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8188 SoC.
 
 config CLK_MTK_MT8189
-	bool "MediaTek MT8189 GCC"
+	bool "MediaTek MT8189 Clock Controller"
 	select CLK_MTK
 	default y if TARGET_MT8189
 	help
-	Say Y here to enable support for the Global Clock Controller
-	on the MediaTek MT8189 SoC. This driver supports the clocks
-	and resets exposed by the GCC hardware block.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8189 SoC.
 
 config CLK_MTK_MT8192
 	bool "MediaTek MT8192 Clock Controller"
 	select CLK_MTK
 	default y if ARCH_COREBOOT
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT8192 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8192 SoC.
 
 config CLK_MTK_MT8195
 	bool "MediaTek MT8195 Clock Controller"
 	select CLK_MTK
 	default y if TARGET_MT8195 || ARCH_COREBOOT
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT8195 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8195 SoC.
 
 config CLK_MTK_MT8365
 	bool "MediaTek MT8365 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT8365
+	default y if TARGET_MT8365
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT8365 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8365 SoC.
 
 config CLK_MTK_MT8366
-	bool "MediaTek MT8366 GCC"
+	bool "MediaTek MT8366 Clock Controller"
 	select CLK_MTK
 	default y if TARGET_MT8366
 	help
-	Say Y here to enable support for the Global Clock Controller
-	on the MediaTek MT8366 SoC. This driver supports the clocks
-	and resets exposed by the GCC hardware block.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8366 SoC.
 
 config CLK_MTK_MT8512
 	bool "MediaTek MT8512 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT8512
+	default y if TARGET_MT8512
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT8512 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8512 SoC.
 
 config CLK_MTK_MT8516
 	bool "MediaTek MT8516 Clock Controller"
-select CLK_MTK
-	default y if CONFIG_TARGET_MT8516
+	select CLK_MTK
+	default y if TARGET_MT8516
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT8516 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8516 SoC.
 
 config CLK_MTK_MT8518
 	bool "MediaTek MT8518 Clock Controller"
 	select CLK_MTK
-	default y if CONFIG_TARGET_MT8518
+	default y if TARGET_MT8518
 	help
-	Say Y here to enable support for the clock controller
-	on the MediaTek MT8518 SoC.
+	  Say Y here to enable support for the clock controller
+	  on the MediaTek MT8518 SoC.
 
 endmenu
 endif
