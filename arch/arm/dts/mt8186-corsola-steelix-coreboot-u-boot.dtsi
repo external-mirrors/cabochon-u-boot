@@ -26,3 +26,7 @@
 		output-high;
 	};
 };
+
+&mmc0 {
+	pinctrl-0 = <&mmc0_pins_uhs>;
+};
