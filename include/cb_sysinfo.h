@@ -276,7 +276,7 @@ unsigned int vpd_cbmem_parse_key_value(const u8 *blob, unsigned int offset,
 void fdt_fixup_coreboot(void *blob);
 
 /**
- * coreboot_dram_init_banksize() - Initilize RAM banksize from coreboot sysinfo
+ * coreboot_dram_init_banksize() - Initialize RAM banksize from coreboot sysinfo
  * table
  */
 int coreboot_dram_init_banksize(void);

@@ -588,7 +588,7 @@ void fdt_fixup_coreboot(void *blob)
 	} else if (size_cells == 2) {
 		fdt_appendprop_u64(blob, nodeoffset, "reg", header_size);
 	} else {
-		log_err("Unsupported #size-cells: %u\n", addr_cells);
+		log_err("Unsupported #size-cells: %u\n", size_cells);
 		goto clean_coreboot;
 	}
 
@@ -609,7 +609,7 @@ void fdt_fixup_coreboot(void *blob)
 	} else if (size_cells == 2) {
 		fdt_appendprop_u64(blob, nodeoffset, "reg", cbmem_size);
 	} else {
-		log_err("Unsupported #size-cells: %u\n", addr_cells);
+		log_err("Unsupported #size-cells: %u\n", size_cells);
 		goto clean_coreboot;
 	}
 
@@ -619,8 +619,10 @@ void fdt_fixup_coreboot(void *blob)
 	if (lib_sysinfo.fw_config != ~0ULL)
 		fdt_setprop_u64(blob, nodeoffset, "fw-config", lib_sysinfo.fw_config);
 
+	return;
+
 clean_coreboot:
-	fdt_del_node_and_alias(blob, node);
+	fdt_del_node(blob, nodeoffset);
 }
 #endif
 
@@ -664,9 +666,9 @@ unsigned int vpd_cbmem_parse_key_value(const u8 *blob, unsigned int offset,
 	return vpd_cbmem_parse_len(blob, offset, val_offset, val_len);
 }
 
+#ifndef CONFIG_XPL_BUILD
 static unsigned int coreboot_set_one(const u8 *blob, unsigned int i)
 {
-#ifndef CONFIG_XPL_BUILD
 	unsigned int vpd_type = blob[i++];
 	unsigned int key_offset;
 	unsigned int key_len;
@@ -679,7 +681,7 @@ static unsigned int coreboot_set_one(const u8 *blob, unsigned int i)
 	if (vpd_type != VPD_TYPE_INFO && vpd_type != VPD_TYPE_STRING)
 		return i;
 
-	/* Conntinue to move 'i' forward through the VPD blob */
+	/* Continue to move 'i' forward through the VPD blob */
 	i = vpd_cbmem_parse_key_value(blob, i, &key_offset, &key_len, &val_offset, &val_len);
 	if (vpd_type != VPD_TYPE_STRING)
 		return i;
@@ -688,19 +690,17 @@ static unsigned int coreboot_set_one(const u8 *blob, unsigned int i)
 	val = blob + val_offset;
 
 	if (!strncmp(key, "serial_number", key_len)) {
-		unsigned char serialno[64];
+		char serialno[64];
 
-		if (val_len > ARRAY_SIZE(serialno))
-			val_len = ARRAY_SIZE(serialno);
-
-		strncpy(serialno, val, val_len);
+		/* VPD strings are not NUL-terminated */
+		snprintf(serialno, sizeof(serialno), "%.*s", val_len, val);
 		env_set("serial#", serialno);
 	} else if (!strncmp(key, "wifi_mac0", key_len)) {
-		u8 buf[ARP_HLEN_ASCII + 1];
+		char buf[ARP_HLEN_ASCII + 1];
 		unsigned char ethaddr[6];
 
 		if (!eth_env_get_enetaddr("wifiaddr", ethaddr)) {
-			strncpy(buf, val, val_len);
+			snprintf(buf, sizeof(buf), "%.*s", val_len, val);
 			string_to_enetaddr(buf, ethaddr);
 			eth_env_set_enetaddr("wifiaddr", ethaddr);
 		}
