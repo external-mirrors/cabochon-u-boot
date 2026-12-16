@@ -97,6 +97,29 @@ static void ssusb_host_disable(struct mtu3_host *u3h)
 	mtu3_setbits(ibase, U3D_SSUSB_IP_PW_CTRL1, SSUSB_IP_HOST_PDN);
 }
 
+/* xHCI CSR */
+#define LS_EOF_CFG		0x930
+#define FS_EOF_CFG		0x934
+#define SS_GEN1_EOF_CFG		0x93c
+#define HFCNTR_CFG		0x944
+#define SS_GEN2_EOF_CFG		0x990
+
+/* Frame counter runs at 48 MHz on MT8195, not 24 MHz */
+static void ssusb_set_frame_interval(struct mtu3_host *u3h)
+{
+	void __iomem *mac = (void __iomem *)u3h->hcd;
+
+	if (!device_is_compatible(u3h->dev, "mediatek,mt8195-xhci"))
+		return;
+
+	clrsetbits_le32(mac + HFCNTR_CFG, GENMASK(19, 8) | GENMASK(5, 1),
+			0x12b << 8 | 0xa << 1);
+	clrsetbits_le32(mac + LS_EOF_CFG, GENMASK(11, 0), 0x89);
+	clrsetbits_le32(mac + FS_EOF_CFG, GENMASK(11, 0), 0x2e);
+	clrsetbits_le32(mac + SS_GEN1_EOF_CFG, GENMASK(11, 0), 0x78);
+	clrsetbits_le32(mac + SS_GEN2_EOF_CFG, GENMASK(11, 0), 0x3c);
+}
+
 /*
  * If host supports multiple ports, the VBUSes(5V) of ports except port0
  * which supports OTG are better to be enabled by default in DTS.
@@ -122,6 +145,7 @@ int ssusb_host_init(struct ssusb_mtk *ssusb)
 		return ret;
 
 	ssusb_set_force_mode(ssusb, MTU3_DR_FORCE_HOST);
+	ssusb_set_frame_interval(u3h);
 
 	dev_info(dev, "%s done...\n", __func__);
 
