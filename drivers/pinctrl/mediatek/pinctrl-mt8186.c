@@ -1248,10 +1248,19 @@ static const struct mtk_pin_desc mt8186_pins[] = {
 	MTK_TYPED_PIN(184, "SPMI_SDA", DRV_GRP4, DRV_GRP0),
 };
 
+static int mt8186_pinconf_bias_set(struct udevice *dev, u32 pin, bool disable,
+				   bool pullup, u32 val)
+{
+	if (!mtk_pinconf_bias_set_pu_pd(dev, pin, disable, pullup, val))
+		return 0;
+
+	return mtk_pinconf_bias_set_pupd_r1_r0(dev, pin, disable, pullup, val);
+}
+
 static const struct mtk_io_type_desc mt8186_io_type_desc[] = {
 	[IO_TYPE_GRP0] = {
 		.name = "mt8186",
-		.bias_set = mtk_pinconf_bias_set_v1,
+		.bias_set = mt8186_pinconf_bias_set,
 		.drive_set = mtk_pinconf_drive_set_v1,
 		.input_enable = mtk_pinconf_input_enable_v1,
 	},
