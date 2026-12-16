@@ -836,7 +836,7 @@ static const struct mtk_i2c_soc_data mt8183_soc_data = {
 };
 
 static const struct mtk_i2c_soc_data mt8186_soc_data = {
-	.regs = mt_i2c_regs_v3,
+	.regs = mt_i2c_regs_v2,
 	.dma_sync = 0,
 	.ltiming_adjust = 1,
 };
@@ -848,14 +848,14 @@ static const struct mtk_i2c_soc_data mt8188_soc_data = {
 };
 
 static const struct mtk_i2c_soc_data mt8192_soc_data = {
-	.regs = mt_i2c_regs_v3,
-	.dma_sync = 0,
+	.regs = mt_i2c_regs_v2,
+	.dma_sync = 1,
 	.ltiming_adjust = 1,
 };
 
 static const struct mtk_i2c_soc_data mt8195_soc_data = {
-	.regs = mt_i2c_regs_v3,
-	.dma_sync = 0,
+	.regs = mt_i2c_regs_v2,
+	.dma_sync = 1,
 	.ltiming_adjust = 1,
 };
 
