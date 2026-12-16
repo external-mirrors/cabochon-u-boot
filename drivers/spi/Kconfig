@@ -363,6 +363,13 @@ config MTK_SNFI_SPI
 	  used to access SPI memory devices like SPI-NOR or SPI-NAND on
 	  platforms embedding this IP core, like MT7622/M7629.
 
+config MTK_SPI
+	bool "MediaTek SPI master driver"
+	depends on CLK
+	help
+	  Enable the MediaTek SPI master driver for general-purpose transfers,
+	  found on MT6765, MT8183, MT8186 and similar SoCs.
+
 config MTK_SPIM
 	bool "Mediatek SPI-MEM master controller driver"
 	select SPI_MEM
