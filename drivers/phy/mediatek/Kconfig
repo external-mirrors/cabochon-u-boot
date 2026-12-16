@@ -34,7 +34,7 @@ config PHY_MTK_MIPI_DSI
 config PHY_MTK_TPHY
 	bool "MediaTek T-PHY Driver"
 	depends on PHY
-	depends on ARCH_MEDIATEK || SOC_MT7621
+	depends on ARCH_MEDIATEK || SOC_MT7621 || ARCH_COREBOOT
 	select REGMAP
 	select SYSCON
 	help
