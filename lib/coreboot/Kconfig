@@ -1,5 +1,5 @@
 menu "U-Boot as Coreboot payload"
-	depends on ARM64 || VENDOR_COREBOOT
+	depends on ARM64 || X86
 
 config SYS_COREBOOT
 	bool "Support for booting u-boot as a coreboot payload" if ARM64
@@ -17,8 +17,8 @@ config SYS_COREBOOT
 	imply USB_XHCI_HCD
 	imply USB_STORAGE
 	imply USB_KEYBOARD
-	imply VIDEO_COREBOOT if x86
-	imply E1000 if x86
+	imply VIDEO_COREBOOT if X86
+	imply E1000 if X86
 	imply ETH_DESIGNWARE
 	imply PCH_GBE if X86
 	imply RTL8169

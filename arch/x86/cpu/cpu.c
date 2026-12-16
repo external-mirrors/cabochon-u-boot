@@ -21,6 +21,7 @@
 #define LOG_CATEGORY	UCLASS_CPU
 
 #include <bootstage.h>
+#include <cb_sysinfo.h>
 #include <command.h>
 #include <coreboot_tables.h>
 #include <cpu_func.h>

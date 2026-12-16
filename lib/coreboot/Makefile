@@ -12,7 +12,12 @@
 # Daniel Engström, Omicron Ceti AB, daniel@omicron.se.
 
 obj-$(CONFIG_$(XPL_)COREBOOT_SYSINFO) += cb_sysinfo.o
+obj-$(CONFIG_SYS_COREBOOT) += timestamp.o
 ifndef CONFIG_XPL_BUILD
-obj-y += sdram.o
+obj-$(CONFIG_SYS_COREBOOT) += sdram.o
 endif
-obj-$(CONFIG_$(XPL_)COREBOOT_SYSINFO) += timestamp.o
+
+# x86 always looks for the tables, to find out if it was chain-loaded
+ifneq ($(CONFIG_X86)$(CONFIG_SYS_COREBOOT),)
+obj-y += detect.o
+endif

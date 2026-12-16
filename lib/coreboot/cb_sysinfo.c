@@ -465,19 +465,6 @@ static int cb_parse_header(void *addr, int len, struct sysinfo_t *info)
 	return 1;
 }
 
-long detect_coreboot_table_at(ulong start, ulong size)
-{
-	u32 *ptr, *end;
-
-	size /= 4;
-	for (ptr = (void *)start, end = ptr + size; ptr < end; ptr += 4) {
-		if ((*ptr == 0x4f49424c) && (cb_parse_header((void *)ptr, 0x1000, &lib_sysinfo) == 1)) /* "LBIO" */
-			return (long)ptr;
-	}
-
-	return -ENOENT;
-}
-
 int get_coreboot_info(struct sysinfo_t *info)
 {
 	long addr;
@@ -494,8 +481,6 @@ int get_coreboot_info(struct sysinfo_t *info)
 	gd->arch.coreboot_table = addr;
 	gd->flags |= GD_FLG_SKIP_LL_INIT;
 
-	timestamp_init();
-
 	return 0;
 }
 
@@ -506,6 +491,8 @@ int coreboot_early_init(void)
 	ret = get_coreboot_info(&lib_sysinfo);
 	if (ret != 0)
 		debug("Failed to parse coreboot tables.\n");
+	else if (IS_ENABLED(CONFIG_SYS_COREBOOT))
+		timestamp_init();
 
 	return 0;
 }
@@ -575,7 +562,7 @@ void fdt_fixup_coreboot(void *blob)
 
 	fdt_setprop_empty(blob, nodeoffset, "ranges");
 
-	header_addr = (u64)lib_sysinfo.header;
+	header_addr = (uintptr_t)lib_sysinfo.header;
 	header_size = lib_sysinfo.header->header_bytes + lib_sysinfo.header->table_bytes;
 
 	sprintf(node, "coreboot@%llx", header_addr);
@@ -679,6 +666,7 @@ unsigned int vpd_cbmem_parse_key_value(const u8 *blob, unsigned int offset,
 
 static unsigned int coreboot_set_one(const u8 *blob, unsigned int i)
 {
+#ifndef CONFIG_XPL_BUILD
 	unsigned int vpd_type = blob[i++];
 	unsigned int key_offset;
 	unsigned int key_len;
@@ -749,3 +737,4 @@ static int coreboot_settings_r(void)
 	return 0;
 }
 EVENT_SPY_SIMPLE(EVT_SETTINGS_R, coreboot_settings_r);
+#endif

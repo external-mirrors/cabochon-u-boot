@@ -11,6 +11,7 @@
 #include <event.h>
 #include <fdtdec.h>
 #include <init.h>
+#include <mapmem.h>
 #include <usb.h>
 #include <asm/global_data.h>
 #include <asm/io.h>
@@ -27,7 +28,7 @@ int arch_cpu_init(void)
 	if (ret)
 		return ret;
 
-	if (!gd->arch.coreboot_table)
+	if (!gd->arch.coreboot_table) {
 		printf("Failed to locate coreboot tables.\n");
 		return -ENOENT;
 	}

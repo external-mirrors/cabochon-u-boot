@@ -23,7 +23,7 @@ phys_addr_t board_get_usable_ram_top(phys_size_t total_size)
 
 int dram_init(void)
 {
-	return coreboot_dram_init()
+	return coreboot_dram_init();
 }
 
 int dram_init_banksize(void)
