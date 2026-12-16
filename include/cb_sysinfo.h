@@ -295,4 +295,13 @@ int coreboot_dram_init(void);
  */
 phys_addr_t coreboot_board_get_usable_ram_top(phys_size_t total_size);
 
+/**
+ * coreboot_fb_start() - Start scanning out the framebuffer
+ *
+ * Boards can implement this if coreboot leaves it to the payload.
+ *
+ * @fb: Physical address of the framebuffer
+ */
+void coreboot_fb_start(ulong fb);
+
 #endif

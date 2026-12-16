@@ -36,6 +36,10 @@ static int save_vesa_mode(struct cb_framebuffer *fb,
 	return 0;
 }
 
+__weak void coreboot_fb_start(ulong fb)
+{
+}
+
 static int coreboot_video_probe(struct udevice *dev)
 {
 	struct video_uc_plat *plat = dev_get_uclass_plat(dev);
@@ -56,11 +60,17 @@ static int coreboot_video_probe(struct udevice *dev)
 		goto err;
 	}
 
+	/* No address from coreboot, use our own framebuffer */
+	if (!vesa->phys_base_ptr)
+		vesa->phys_base_ptr = plat->base;
+
 	ret = vesa_setup_video_priv(vesa, vesa->phys_base_ptr, uc_priv, plat);
 	if (ret) {
 		ret = log_msg_ret("setup", ret);
 		goto err;
 	}
+
+	coreboot_fb_start(plat->base);
 
 	printf("%dx%dx%d\n", uc_priv->xsize, uc_priv->ysize,
 	       vesa->bits_per_pixel);
