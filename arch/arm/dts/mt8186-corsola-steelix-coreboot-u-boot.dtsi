@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: GPL-2.0+
+
+#include <dt-bindings/gpio/gpio.h>
+
+&cros_ec {
+	ec-interrupt = <&pio 13 GPIO_ACTIVE_LOW>;
+};
+
+&en_pp1000_edpbrdg {
+	pins-vreg-en {
+		/delete-property/ output-low;
+		output-high;
+	};
+};
+
+&en_pp1800_edpbrdg {
+	pins-vreg-en {
+		/delete-property/ output-low;
+		output-high;
+	};
+};
+
+&en_pp3300_edpbrdg {
+	pins-vreg-en {
+		/delete-property/ output-low;
+		output-high;
+	};
+};
