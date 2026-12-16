@@ -327,6 +327,8 @@ struct msdc_tune_para {
 	u32 iocon;
 	u32 pad_tune;
 	u32 pad_cmd_tune;
+	u32 emmc_top_control;
+	u32 emmc_top_cmd;
 };
 
 struct msdc_host {
@@ -792,8 +794,10 @@ static int msdc_dma_done(struct msdc_host *host, int events)
 		else
 			ret = -EBADRQC;
 
-		pr_err("MSDC: start data failure with %d, INT(0x%x), rawcmd=0x%x, arg=0x%x\n",
-		       ret, events, rawcmd, arg);
+		/* Tuning tries delays that are expected to fail */
+		if (!host->mmc->tuning)
+			pr_err("MSDC: start data failure with %d, INT(0x%x), rawcmd=0x%x, arg=0x%x\n",
+			       ret, events, rawcmd, arg);
 	}
 
 	/* Clear DAT interrupt */
@@ -937,6 +941,7 @@ static void msdc_set_buswidth(struct msdc_host *host, u32 width)
 static void msdc_set_mclk(struct udevice *dev,
 			  struct msdc_host *host, enum bus_mode timing, u32 hz)
 {
+	struct msdc_tune_para *para;
 	u32 mode;
 	u32 div;
 	u32 sclk;
@@ -1029,14 +1034,17 @@ static void msdc_set_mclk(struct udevice *dev,
 	 * mmc_select_hs400() will drop to 50Mhz and High speed mode,
 	 * tune result of hs200/200Mhz is not suitable for 50Mhz
 	 */
-	if (host->sclk <= 52000000) {
-		writel(host->def_tune_para.iocon, &host->base->msdc_iocon);
-		writel(host->def_tune_para.pad_tune,
-		       &host->base->pad_tune);
-	} else {
-		writel(host->saved_tune_para.iocon, &host->base->msdc_iocon);
-		writel(host->saved_tune_para.pad_tune,
-		       &host->base->pad_tune);
+	if (host->sclk <= 52000000)
+		para = &host->def_tune_para;
+	else
+		para = &host->saved_tune_para;
+
+	writel(para->iocon, &host->base->msdc_iocon);
+	writel(para->pad_tune, &host->base->pad_tune);
+	if (host->top_base) {
+		writel(para->emmc_top_control,
+		       &host->top_base->emmc_top_control);
+		writel(para->emmc_top_cmd, &host->top_base->emmc_top_cmd);
 	}
 
 	dev_dbg(dev, "sclk: %d, timing: %d\n", host->sclk, timing);
@@ -1502,17 +1510,25 @@ static int msdc_execute_tuning(struct udevice *dev, uint opcode)
 			return ret;
 		}
 
-		if (mmc->selected_mode == MMC_HS_400) {
+		/* HS400 is tuned in HS200 mode */
+		if (mmc->hs400_tuning) {
 			clrbits_le32(&host->base->msdc_iocon,
 				     MSDC_IOCON_DSPL | MSDC_IOCON_W_DSPL);
-			clrsetbits_le32(&host->base->pad_tune,
-					MSDC_PAD_TUNE_DATRRDLY, 0);
+			msdc_set_data_delay(host, 0);
 
-			writel(host->hs400_ds_delay, &host->base->pad_ds_tune);
+			if (host->top_base)
+				writel(host->hs400_ds_delay,
+				       &host->top_base->emmc50_pad_ds_tune);
+			else
+				writel(host->hs400_ds_delay,
+				       &host->base->pad_ds_tune);
 			/* for hs400 mode it must be set to 0 */
 			clrbits_le32(&host->base->patch_bit2,
 				     MSDC_PB2_CFGCRCSTS);
 			host->hs400_mode = true;
+		} else if (host->dev_comp->async_fifo_crcsts) {
+			setbits_le32(&host->base->patch_bit2,
+				     MSDC_PB2_CFGCRCSTS);
 		}
 		goto tune_done;
 	}
@@ -1538,6 +1554,12 @@ tune_done:
 	host->saved_tune_para.iocon = readl(&host->base->msdc_iocon);
 	host->saved_tune_para.pad_tune = readl(&host->base->pad_tune);
 	host->saved_tune_para.pad_cmd_tune = readl(&host->base->pad_cmd_tune);
+	if (host->top_base) {
+		host->saved_tune_para.emmc_top_control =
+			readl(&host->top_base->emmc_top_control);
+		host->saved_tune_para.emmc_top_cmd =
+			readl(&host->top_base->emmc_top_cmd);
+	}
 
 	return ret;
 }
@@ -1720,6 +1742,13 @@ static void msdc_init_hw(struct msdc_host *host)
 
 	host->def_tune_para.iocon = readl(&host->base->msdc_iocon);
 	host->def_tune_para.pad_tune = readl(&host->base->pad_tune);
+	if (host->top_base) {
+		host->def_tune_para.emmc_top_control =
+			readl(&host->top_base->emmc_top_control);
+		host->def_tune_para.emmc_top_cmd =
+			readl(&host->top_base->emmc_top_cmd);
+	}
+	host->saved_tune_para = host->def_tune_para;
 }
 
 static void msdc_ungate_clock(struct msdc_host *host)
@@ -2006,6 +2035,7 @@ static const struct udevice_id msdc_ids[] = {
 	{ .compatible = "mediatek,mt8512-mmc", .data = (ulong)&mt8512_compat },
 	{ .compatible = "mediatek,mt8516-mmc", .data = (ulong)&mt8516_compat },
 	{ .compatible = "mediatek,mt8183-mmc", .data = (ulong)&mt8183_compat },
+	{ .compatible = "mediatek,mt8186-mmc", .data = (ulong)&mt8189_compat },
 	{ .compatible = "mediatek,mt8189-mmc", .data = (ulong)&mt8189_compat },
 	{}
 };
