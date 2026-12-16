@@ -30,3 +30,13 @@
 &mmc0 {
 	pinctrl-0 = <&mmc0_pins_uhs>;
 };
+
+&{/soc/syscon@10006000/power-controller/power-domain@4} {
+	/delete-property/ clocks;
+	/delete-property/ clock-names;
+};
+
+&{/soc/syscon@10006000/power-controller/power-domain@5} {
+	/delete-property/ clocks;
+	/delete-property/ clock-names;
+};
