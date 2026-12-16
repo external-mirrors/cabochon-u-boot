@@ -72,6 +72,10 @@ static int coreboot_video_probe(struct udevice *dev)
 
 	coreboot_fb_start(plat->base);
 
+	/* Display controller doesn't snoop CPU caches */
+	if (IS_ENABLED(CONFIG_ARM))
+		video_set_flush_dcache(dev, true);
+
 	printf("%dx%dx%d\n", uc_priv->xsize, uc_priv->ysize,
 	       vesa->bits_per_pixel);
 

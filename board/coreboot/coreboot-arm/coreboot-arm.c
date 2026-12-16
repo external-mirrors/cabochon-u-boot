@@ -9,7 +9,8 @@
 
 DECLARE_GLOBAL_DATA_PTR;
 
-#define MAX_MEM_MAP_REGIONS 16
+// coreboot memory ranges and terminator
+#define MAX_MEM_MAP_REGIONS (SYSINFO_MAX_MEM_RANGES + 2)
 
 static struct mm_region
     coreboot_mem_map[MAX_MEM_MAP_REGIONS] __section(".data") = {0};
@@ -23,11 +24,42 @@ phys_addr_t board_get_usable_ram_top(phys_size_t total_size) {
 	return coreboot_board_get_usable_ram_top(total_size);
 }
 
+static void build_mem_map(void)
+{
+	struct mm_region *map = coreboot_mem_map;
+	int i;
+
+	map->virt = 0;
+	map->phys = 0;
+	map->size = gd->ram_base;
+	map->attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
+		     PTE_BLOCK_NON_SHARE | PTE_BLOCK_PXN | PTE_BLOCK_UXN;
+	map++;
+
+	for (i = 0; i < lib_sysinfo.n_memranges; i++) {
+		struct memrange *range = &lib_sysinfo.memrange[i];
+
+		if (range->type != CB_MEM_RAM && range->type != CB_MEM_TABLE)
+			continue;
+
+		map->virt = range->base;
+		map->phys = range->base;
+		map->size = range->size;
+		map->attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
+			     PTE_BLOCK_INNER_SHARE;
+		map++;
+	}
+}
+
 int dram_init_banksize(void) {
+	build_mem_map();
+
 	return coreboot_dram_init_banksize();
 }
 
-void reset_cpu(void) { /* Stub */ };
+void reset_cpu(void) {
+
+};
 
 int board_init(void) {
   printf("board_init().\n");
@@ -78,8 +110,4 @@ int board_late_init(void) {
 		       fdt32_to_cpu(fdt_blob->totalsize));
 	
   return 0;
-}
-
-void enable_caches() {
-    log_err("skip enable_caches().\n");
 }
