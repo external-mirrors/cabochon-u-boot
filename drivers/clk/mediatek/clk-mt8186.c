@@ -2,7 +2,7 @@
 /*
  * MediaTek clock driver for MT8186 SoC, based on Linux.
  *
- * Copyright (c) 2025 Chrultrabook Project
+ * Copyright (c) 2026 Cabochon Project
  * Copyright (c) 2022 MediaTek Inc.
  * Author: Alicja Michalska <ellyqw@mainlining.org>
  * Author: Chun-Jie Chen <chun-jie.chen@mediatek.com>
@@ -162,7 +162,6 @@ static const struct mtk_parent msdc50_0_h_parents[] = {
 	TOP_PARENT(CLK_TOP_MAINPLL_D3_D2)
 };
 
-/* Upstream devicetree uses msdcpll from apmixedsys as parent */
 static const struct mtk_parent msdc50_0_parents[] = {
 	TOP_PARENT(CLK_TOP_CLK26M),
 	APMIXED_PARENT(CLK_APMIXED_MSDCPLL),
@@ -678,21 +677,21 @@ static const struct mtk_gate_regs infra_ao3_cg_regs = {
 	.clr_ofs = 0xc4,
 	.sta_ofs = 0xc8,
 };
-                                                              
-#define GATE_INFRA_AO0(_id, _parent, _shift)		           \
-	GATE_FLAGS(_id, _parent, &infra_ao0_cg_regs, _shift,\
+
+#define GATE_INFRA_AO0(_id, _parent, _shift)			\
+	GATE_FLAGS(_id, _parent, &infra_ao0_cg_regs, _shift,	\
 		CLK_PARENT_TOPCKGEN | CLK_GATE_SETCLR)
 
 #define GATE_INFRA_AO1(_id, _parent, _shift)			\
-	GATE_FLAGS(_id, _parent, &infra_ao1_cg_regs, _shift,\
+	GATE_FLAGS(_id, _parent, &infra_ao1_cg_regs, _shift,	\
 		CLK_PARENT_TOPCKGEN | CLK_GATE_SETCLR)
 
 #define GATE_INFRA_AO2(_id, _parent, _shift)			\
-	GATE_FLAGS(_id, _parent, &infra_ao2_cg_regs, _shift,\
+	GATE_FLAGS(_id, _parent, &infra_ao2_cg_regs, _shift,	\
 		CLK_PARENT_TOPCKGEN | CLK_GATE_SETCLR)
 
 #define GATE_INFRA_AO3(_id, _parent, _shift)			\
-	GATE_FLAGS(_id, _parent, &infra_ao3_cg_regs, _shift,\
+	GATE_FLAGS(_id, _parent, &infra_ao3_cg_regs, _shift,	\
 		CLK_PARENT_TOPCKGEN | CLK_GATE_SETCLR)
 
 static const struct mtk_gate infra_ao_clks[] = {
@@ -728,10 +727,10 @@ static const struct mtk_gate infra_ao_clks[] = {
 	/* INFRA_AO1 */
 	GATE_INFRA_AO1(CLK_INFRA_AO_SPI0, CLK_TOP_SPI, 1),
 	GATE_INFRA_AO1(CLK_INFRA_AO_MSDC0, CLK_TOP_MSDC50_0_HCLK, 2),
-	GATE_INFRA_AO1(CLK_INFRA_AO_MSDCFDE,CLK_TOP_AES_MSDCFDE, 3),
+	GATE_INFRA_AO1(CLK_INFRA_AO_MSDCFDE, CLK_TOP_AES_MSDCFDE, 3),
 	GATE_INFRA_AO1(CLK_INFRA_AO_MSDC1, CLK_TOP_AXI, 4),
 	GATE_INFRA_AO1(CLK_INFRA_AO_DVFSRC, CLK_TOP_DVFSRC, 7),
-	GATE_INFRA_AO1(CLK_INFRA_AO_GCPU,CLK_TOP_AXI, 8),
+	GATE_INFRA_AO1(CLK_INFRA_AO_GCPU, CLK_TOP_AXI, 8),
 	GATE_INFRA_AO1(CLK_INFRA_AO_TRNG, CLK_TOP_AXI, 9),
 	GATE_INFRA_AO1(CLK_INFRA_AO_AUXADC, CLK_TOP_CLK26M, 10),
 	GATE_INFRA_AO1(CLK_INFRA_AO_CPUM, CLK_TOP_AXI, 11),

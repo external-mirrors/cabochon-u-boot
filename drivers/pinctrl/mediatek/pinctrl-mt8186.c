@@ -2,7 +2,7 @@
 /*
  * MediaTek pincontrol driver for MT8186 SoC, based on Linux.
  *
- * Copyright (c) 2025 Chrultrabook Project
+ * Copyright (c) 2026 Cabochon Project
  * Copyright (C) 2021 MediaTek Inc.
  * Alicja Michalska <ellyqw@mainlining.org>
  * Author: Guodong Liu <guodong.liu@mediatek.com>
@@ -16,7 +16,6 @@
 
 #define PIN_FIELD_BASE(_s_pin, _e_pin, _i_base, _s_addr, _x_addrs, _s_bit, _x_bits)		\
 	PIN_FIELD_BASE_CALC(_s_pin, _e_pin, _i_base, _s_addr, _x_addrs, _s_bit,	_x_bits, 32, 0)
-
 
 #define PINS_FIELD_BASE(_s_pin, _e_pin, _i_base, _s_addr, _x_addrs, _s_bit,	_x_bits)	\
 	PIN_FIELD_BASE_CALC(_s_pin, _e_pin, _i_base, _s_addr, _x_addrs, _s_bit,	_x_bits, 32, 1)
@@ -1054,7 +1053,7 @@ static const struct mtk_pin_reg_calc mt8186_reg_cals[] = {
 	[PINCTRL_PIN_REG_PU] = MTK_RANGE(mt8186_pin_pu_range),
 	[PINCTRL_PIN_REG_PD] = MTK_RANGE(mt8186_pin_pd_range),
 	[PINCTRL_PIN_REG_PUPD] = MTK_RANGE(mt8186_pin_pupd_range),
-    [PINCTRL_PIN_REG_R0] = MTK_RANGE(mt8186_pin_r0_range),
+	[PINCTRL_PIN_REG_R0] = MTK_RANGE(mt8186_pin_r0_range),
 	[PINCTRL_PIN_REG_R1] = MTK_RANGE(mt8186_pin_r1_range),
 	[PINCTRL_PIN_REG_DRV] = MTK_RANGE(mt8186_pin_drv_range),
 };
@@ -1279,7 +1278,7 @@ static int mt8186_msdc0_funcs[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
 static int mt8186_i2c0_pins[] = {127, 128};
 static int mt8186_i2c0_funcs[] = {1, 1};
 /* i2c1 */
-static int mt8186_i2c1_pins[] = {129,130};
+static int mt8186_i2c1_pins[] = {129, 130};
 static int mt8186_i2c1_funcs[] = {1, 1};
 /* i2c2 */
 static int mt8186_i2c2_pins[] = {131, 132};
