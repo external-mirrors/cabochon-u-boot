@@ -1,11 +1,15 @@
-#include <asm/armv8/mmu.h>
-#include <asm/global_data.h>
-#include <asm/io.h>
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Generic board support for U-Boot as a coreboot payload on ARM64
+ */
+
 #include <cb_sysinfo.h>
 #include <env.h>
-#include <linux/sizes.h>
 #include <lmb.h>
-#include <mapmem.h>
+#include <log.h>
+#include <asm/armv8/mmu.h>
+#include <asm/global_data.h>
+#include <linux/sizes.h>
 #include "fdtfile.h"
 
 DECLARE_GLOBAL_DATA_PTR;
@@ -13,15 +17,16 @@ DECLARE_GLOBAL_DATA_PTR;
 // coreboot memory ranges and terminator
 #define MAX_MEM_MAP_REGIONS (SYSINFO_MAX_MEM_RANGES + 2)
 
-static struct mm_region
-    coreboot_mem_map[MAX_MEM_MAP_REGIONS] __section(".data") = {0};
+static struct mm_region coreboot_mem_map[MAX_MEM_MAP_REGIONS] __section(".data");
 struct mm_region *mem_map = coreboot_mem_map;
 
-int dram_init(void) {
+int dram_init(void)
+{
 	return coreboot_dram_init();
 }
 
-phys_addr_t board_get_usable_ram_top(phys_size_t total_size) {
+phys_addr_t board_get_usable_ram_top(phys_size_t total_size)
+{
 	return coreboot_board_get_usable_ram_top(total_size);
 }
 
@@ -52,34 +57,29 @@ static void build_mem_map(void)
 	}
 }
 
-int dram_init_banksize(void) {
+int dram_init_banksize(void)
+{
 	build_mem_map();
 
 	return coreboot_dram_init_banksize();
 }
 
-void reset_cpu(void) {
+void reset_cpu(void)
+{
+	/* PSCI resets the board before this is called */
+}
 
-};
-
-int board_init(void) {
-  printf("board_init().\n");
-  // sc7180 display
-  /*
-  writel(0x1, 0x0AE6B800);
-  lib_sysinfo.framebuffer->physical_address = readl(0x0AE05014);
-  */
-  return 0;
+int board_init(void)
+{
+	return 0;
 }
 
 #define KERNEL_COMP_SIZE	SZ_64M
 #define lmb_alloc(size, addr) lmb_alloc_mem(LMB_MEM_ALLOC_ANY, SZ_2M, addr, size, LMB_NONE)
 
-int board_late_init(void) {
-  log_err("board_late_init().\n");
-
-	// Configure env
-	// Stolen from mach-snapdragon
+/* Stolen from arch/arm/mach-snapdragon/board.c */
+int board_late_init(void)
+{
 	u32 status = 0, fdt_status = 0;
 	phys_addr_t addr;
 	struct fdt_header *fdt_blob = (struct fdt_header *)gd->fdt_blob;
@@ -112,5 +112,5 @@ int board_late_init(void) {
 
 	coreboot_set_fdtfile();
 
-  return 0;
+	return 0;
 }

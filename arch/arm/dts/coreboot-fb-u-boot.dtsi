@@ -2,7 +2,7 @@
 
 / {
 	coreboot-fb {
-                bootph-some-ram;
-                compatible = "coreboot-fb";
-        };
+		bootph-some-ram;
+		compatible = "coreboot-fb";
+	};
 };
