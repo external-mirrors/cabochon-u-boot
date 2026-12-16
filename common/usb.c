@@ -385,6 +385,7 @@ static int usb_parse_config(struct usb_device *dev,
 	int index, ifno, epno, curr_if_num;
 	u16 ep_wMaxPacketSize;
 	struct usb_interface *if_desc = NULL;
+	bool alt = false;
 
 	ifno = -1;
 	epno = -1;
@@ -438,15 +439,20 @@ static int usb_parse_config(struct usb_device *dev,
 				if_desc->num_altsetting = 1;
 				curr_if_num =
 				     if_desc->desc.bInterfaceNumber;
+				alt = false;
 			} else {
 				/* found alternate setting for the interface */
 				if (ifno >= 0) {
 					if_desc = &dev->config.if_desc[ifno];
 					if_desc->num_altsetting++;
 				}
+				alt = true;
 			}
 			break;
 		case USB_DT_ENDPOINT:
+			/* only default setting is active */
+			if (alt)
+				break;
 			if (head->bLength != USB_DT_ENDPOINT_SIZE &&
 			    head->bLength != USB_DT_ENDPOINT_AUDIO_SIZE) {
 				printf("ERROR: Invalid USB EP length (%d)\n",
@@ -485,6 +491,8 @@ static int usb_parse_config(struct usb_device *dev,
 			debug("if %d, ep %d\n", ifno, epno);
 			break;
 		case USB_DT_SS_ENDPOINT_COMP:
+			if (alt)
+				break;
 			if (head->bLength != USB_DT_SS_EP_COMP_SIZE) {
 				printf("ERROR: Invalid USB EPC length (%d)\n",
 					head->bLength);
