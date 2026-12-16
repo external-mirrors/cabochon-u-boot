@@ -6,6 +6,7 @@
 #include <linux/sizes.h>
 #include <lmb.h>
 #include <mapmem.h>
+#include "fdtfile.h"
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -108,6 +109,8 @@ int board_late_init(void) {
 	else
 		memcpy((void *)addr, (void *)gd->fdt_blob,
 		       fdt32_to_cpu(fdt_blob->totalsize));
-	
+
+	coreboot_set_fdtfile();
+
   return 0;
 }
