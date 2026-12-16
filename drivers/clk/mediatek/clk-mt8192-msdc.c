@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
+ * MediaTek MSDC clock driver for MT8192 SoC
  */
 
 #include <dm.h>
 #include <asm/io.h>
 #include <dt-bindings/clock/mt8192-clk.h>
 #include <linux/bitops.h>
-#include <stdio.h>
 
 #include "clk-mtk.h"
 
@@ -29,7 +29,7 @@ static const struct mtk_gate_regs msdc_top_cg_regs = {
 		.parent = _parent,					\
 		.regs = &msdc_top_cg_regs,				\
 		.shift = _shift,					\
-		.flags = CLK_GATE_SETCLR | CLK_PARENT_TOPCKGEN,		\
+		.flags = CLK_GATE_NO_SETCLR_INV | CLK_PARENT_TOPCKGEN,		\
 	}
 
 #define GATE_MSDC_TOP_INFRA(_id, _parent, _shift) {		\
@@ -37,7 +37,7 @@ static const struct mtk_gate_regs msdc_top_cg_regs = {
 		.parent = _parent,					\
 		.regs = &msdc_top_cg_regs,				\
 		.shift = _shift,					\
-		.flags = CLK_GATE_SETCLR | CLK_PARENT_INFRASYS,		\
+		.flags = CLK_GATE_NO_SETCLR_INV | CLK_PARENT_INFRASYS,		\
 	}
 
 static const struct mtk_gate msdc_top_clks[] = {
