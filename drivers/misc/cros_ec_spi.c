@@ -18,6 +18,7 @@
 #include <log.h>
 #include <spi.h>
 #include <time.h>
+#include <linux/delay.h>
 
 int cros_ec_spi_packet(struct udevice *udev, int out_bytes, int in_bytes)
 {
@@ -52,6 +53,8 @@ int cros_ec_spi_packet(struct udevice *udev, int out_bytes, int in_bytes)
 	rv = spi_xfer(slave, in_bytes * 8, NULL, dev->din, 0);
 done:
 	spi_xfer(slave, 0, NULL, NULL, SPI_XFER_END);
+	// EC needs some time between transactions
+	udelay(200);
 	spi_release_bus(slave);
 
 	if (rv) {
