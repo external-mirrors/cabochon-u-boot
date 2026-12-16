@@ -113,6 +113,9 @@ enum timestamp_id {
 
 struct memory_area;
 
+/* Entries are aligned to 4 bytes, plain u64 faults on ARM64 with MMU off */
+typedef u64 __aligned(4) cb_u64;
+
 struct cbuint64 {
 	u32 lo;
 	u32 hi;
@@ -160,7 +163,7 @@ struct cb_memory {
 struct cb_hwrpb {
 	u32 tag;
 	u32 size;
-	u64 hwrpb;
+	cb_u64 hwrpb;
 };
 
 #define CB_TAG_MAINBOARD		0x0003
@@ -241,7 +244,7 @@ struct cb_console {
 struct cb_forward {
 	u32 tag;
 	u32 size;
-	u64 forward;
+	cb_u64 forward;
 };
 
 #define CB_TAG_FRAMEBUFFER		0x0012
@@ -249,7 +252,7 @@ struct cb_forward {
 struct cb_framebuffer {
 	u32 tag;
 	u32 size;
-	u64 physical_address;
+	cb_u64 physical_address;
 	u32 x_resolution;
 	u32 y_resolution;
 	u32 bytes_per_line;
@@ -326,7 +329,7 @@ struct cbmem_console {
 struct cb_cbmem_tab {
 	u32 tag;
 	u32 size;
-	u64 cbmem_tab;
+	cb_u64 cbmem_tab;
 };
 
 #define CB_TAG_VBNV			0x0019
@@ -401,7 +404,7 @@ struct cb_spi_flash {
 struct lb_range {
 	u32 tag;
 	u32 size;
-	u64 range_start;
+	cb_u64 range_start;
 	u32 range_size;
 };
 
@@ -410,10 +413,10 @@ struct cb_boot_media_params {
 	u32 tag;
 	u32 size;
 	/* offsets are relative to start of boot media */
-	u64 fmap_offset;
-	u64 cbfs_offset;
-	u64 cbfs_size;
-	u64 boot_media_size;
+	cb_u64 fmap_offset;
+	cb_u64 cbfs_offset;
+	cb_u64 cbfs_size;
+	cb_u64 boot_media_size;
 };
 
 #define CB_TAG_CBMEM_ENTRY		0x0031
@@ -422,7 +425,7 @@ struct cb_boot_media_params {
 struct cb_cbmem_entry {
 	u32 tag;
 	u32 size;
-	u64 address;
+	cb_u64 address;
 	u32 entry_size;
 	u32 id;
 };
@@ -443,7 +446,7 @@ struct cb_board_config {
 	u32 tag;
 	u32 size;
 
-	u64 fw_config;
+	cb_u64 fw_config;
 	u32 board_id;
 	u32 ram_code;
 	u32 sku_id;
