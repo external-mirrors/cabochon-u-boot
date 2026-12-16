@@ -472,7 +472,8 @@ config SPI_QUP
 
 config SPI_GENI_QCOM
 	bool "Qualcomm Generic Interface (GENI) SPI controller"
-	depends on ARCH_SNAPDRAGON
+	depends on ARCH_SNAPDRAGON || ARCH_COREBOOT
+	depends on DM_GPIO
 	help
 	  Support for the Qualcomm Generic Interface (GENI) SPI controller.
 	  The Generic Interface (GENI) is a firmware based Qualcomm Universal
